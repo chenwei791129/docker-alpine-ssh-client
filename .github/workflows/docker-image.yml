@@ -51,6 +51,7 @@ jobs:
         type=raw,value=alpine-3.24.2,enable={{is_default_branch}}
       build-args: |
         BASE_TAG=3.24.2
+        APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
 
   build-fat:
     permissions:
@@ -70,3 +71,4 @@ jobs:
         type=raw,value=alpine-3.24.2-fat,enable={{is_default_branch}}
       build-args: |
         BASE_TAG=3.24.2
+        APK_REFRESH=${{ github.run_id }}-${{ github.run_attempt }}
